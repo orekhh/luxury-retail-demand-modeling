@@ -1,0 +1,39 @@
+# Spark Configuration for Luxury Retail Demand Pipeline
+spark:
+  app_name: "Luxury_Retail_Demand_Pipeline"
+  master: "local[*]"
+  config:
+    sql.adaptive.enabled: true
+    sql.adaptive.coalescePartitions.enabled: true
+    execution.arrow.pyspark.enabled: true
+    maxResultSize: "4g"
+
+# Ingestion Layer Configuration (Epic P1)
+ingestion:
+  clickstream_records: 5000
+  pos_transactions: 1200
+  vip_launch_multiplier: 40.0  # Simulates massive traffic increase during limited VIP launches
+  raw_format: parquet
+
+# Forecast Model Configuration (Epic P3)
+forecast:
+  prophet_yearly_seasonality: true
+  prophet_weekly_seasonality: true
+  prophet_daily_seasonality: false
+  forecasting_horizon_days: 90
+  
+  econometric:
+    variables: ["gdp_index", "exchange_rate", "luxury_confidence_index"]
+    lag_periods: [1, 3, 6]
+
+# Output Configuration (Epic P4)
+output:
+  silver_path: "tmp/silver/demand/"
+  gold_csv_path: "output/high_demand_SKUs_for_restock.csv"
+  forecast_output_dir: "outputs/gold/demand_forecasts/"
+
+# Governance Configuration (Epic P5)
+governance:
+  pii_columns:
+    - "session_id"
+  audit_log_column: "data_lineage_id"

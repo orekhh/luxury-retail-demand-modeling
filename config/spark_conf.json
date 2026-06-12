@@ -1,0 +1,8 @@
+{
+  "spark.app.name": "Luxury_Retail_Demand_Pipeline",
+  "spark.master": "local[*]",
+  "spark.sql.adaptive.enabled": true,
+  "spark.sql.adaptive.coalescePartitions.enabled": true,
+  "spark.sql.execution.arrow.pyspark.enabled": true,
+  "spark.sql.maxResultSize": "4g"
+}

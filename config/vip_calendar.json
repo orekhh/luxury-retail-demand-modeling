@@ -1,0 +1,49 @@
+{
+  "vip_events": [
+    {
+      "event_name": "Spring_Haute_Couture_2025",
+      "date": "2025-03-15",
+      "duration_days": 3,
+      "volume_multiplier": 50.0,
+      "engagement_base": 7.5,
+      "priority_pages": ["product_detail", "checkout"]
+    },
+    {
+      "event_name": "Summer_Collection_Launch",
+      "date": "2025-06-20",
+      "duration_days": 48,
+      "volume_multiplier": 45.0,
+      "engagement_base": 7.0,
+      "priority_pages": ["product_detail", "checkout"]
+    },
+    {
+      "event_name": "Black_Friday_Luxury_Sale",
+      "date": "2025-11-28",
+      "duration_days": 5,
+      "volume_multiplier": 60.0,
+      "engagement_base": 8.5,
+      "priority_pages": ["product_detail", "cart", "checkout"]
+    },
+    {
+      "event_name": "Holiday_Limited_Edition",
+      "date": "2025-12-15",
+      "duration_days": 7,
+      "volume_multiplier": 55.0,
+      "engagement_base": 8.0,
+      "priority_pages": ["product_detail", "checkout"]
+    },
+    {
+      "event_name": "New_Year_Haute_Horlogerie",
+      "date": "2026-01-05",
+      "duration_days": 3,
+      "volume_multiplier": 40.0,
+      "engagement_base": 6.5,
+      "priority_pages": ["product_detail", "homepage"]
+    }
+  ],
+  "default_settings": {
+    "normal_volume_multiplier": 1.0,
+    "normal_engagement_base": 2.0,
+    "normal_priority_pages": ["homepage", "product_detail", "cart", "checkout", "search_result"]
+  }
+}

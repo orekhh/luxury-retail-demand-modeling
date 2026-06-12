@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Output (runtime) — do not commit
+output/
+sample_output/
+tmp/
+
+# Spark
+spark-warehouse/
+
+# MLflow
+mlruns/
+.mlflow/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints
+
+# Config overrides
+config/*.local.yaml
