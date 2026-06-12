@@ -19,8 +19,8 @@ This is a **portfolio-grade reference implementation** designed for data enginee
 ┌─────────────────────────────────────────────────────────────┐
 │              SERVERLESS DATA INGESTION LAYER                │
 ├──────────────────┬──────────────────┬───────────────────────┤
-│   Clickstream    │    Global POS     │  Social Listening     │
-│   API Gateway →  │   Azure Functions │  R/Python microservice│
+│   Clickstream    │   Global POS     │  Social Listening     │
+│   API Gateway →  │  Azure Functions │  R/Python microservice│
 │   Lambda (Node.js)→ Blob Storage    │  (Twitter/X APIs)     │
 └────────┬─────────┴────────┬─────────┴──────────┬────────────┘
          │                  │                    │
@@ -35,8 +35,8 @@ This is a **portfolio-grade reference implementation** designed for data enginee
 │      gold/demand_forecasts/current.feather                  │
 ├─────────────────────────────────────────────────────────────┤
 │  EventBridge triggers:                                      │
-│    • Every 5 min → Spark Serverless job (auto-scale 0→64)  │
-│    • On-demand → Prophet model refresh (weekly)            │
+│    • Every 5 min → Spark Serverless job (auto-scale 0→64)   │
+│    • On-demand → Prophet model refresh (weekly)             │
 └─────────────────────────────────────────────────────────────┘
 
                             ▼
@@ -44,14 +44,14 @@ This is a **portfolio-grade reference implementation** designed for data enginee
 │              MODELING LAYER (Databricks Serverless)         │
 ├─────────────────────────────────────────────────────────────┤
 │  Prophet Seasonality Model + VAR/ARDL Econometric Residuals │
-│  → Demand forecast with 95% CI per SKU × region × date     │
+│  → Demand forecast with 95% CI per SKU × region × date      │
 └─────────────────────────────────────────────────────────────┘
 
                             ▼
 ┌─────────────────────────────────────────────────────────────┐
 │              SERVICING LAYER (Snowflake / Tableau)          │
 ├─────────────────────────────────────────────────────────────┤
-│  Executive Dashboards + automated PO alerts                │
+│  Executive Dashboards + automated PO alerts                 │
 │  Regional stock replenishment recommendations               │
 └─────────────────────────────────────────────────────────────┘
 ```
