@@ -1,4 +1,4 @@
-# BUILD Instructions — AI Agent Execution Prompt
+# BUILD Instructions
 
 ## Project Context: Cloud-Native Omnichannel Economy — Economic Demand Modeling
 
