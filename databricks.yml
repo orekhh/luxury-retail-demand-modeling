@@ -1,0 +1,89 @@
+# Databricks Asset Bundles configuration for Luxury Retail Demand Pipeline
+# Deploy with: cd luxury-retail-demand-modeling && make deploy-dev
+# Run with:    make run-dev
+#
+# BEFORE COMMITTING: Replace all <YOUR_...> placeholders with your actual values
+# or use environment variables via Databricks secret scope.
+
+version: 2.0
+
+sdk:
+  type: python_setuptools
+  path: sdk.py
+
+# Define environments (dev/prod)
+bundles:
+  dev:
+    target: dev
+    variables:
+      workspace_url:
+        value: "https://<YOUR_DATABRICKS_WORKSPACE>.cloud.databricks.com"
+      region:
+        value: "<YOUR_AWS_REGION>"
+      catalog:
+        value: "dev_luxury_retail"
+      schema:
+        value: "dev_demand_forecasting"
+      workspace_dir:
+        value: "/Users/<YOUR_WORKSPACE_USER>/luxury-retail-dev"
+      delta_bronze_path:
+        value: "dbfs:/luxury-retail-dev/bronze/"
+      delta_silver_path:
+        value: "dbfs:/luxury-retail-dev/silver/"
+      delta_gold_path:
+        value: "dbfs:/luxury-retail-dev/gold/"
+    # target_workspaces:  # Uncomment and configure for multi-workspace deployment
+    #   - host: "https://<YOUR_DATABRICKS_WORKSPACE>.cloud.databricks.com"
+    #     workspace_dir: "/Users/<YOUR_WORKSPACE_USER>/luxury-retail-dev"
+
+# Databricks resources to deploy
+resources:
+  # Unity Catalog schema (created if doesn't exist)
+  schemas:
+    dev_schema:
+      name: "dev_demand_forecasting"
+      catalog_name: "dev_luxury_retail"
+      comment: "Development schema for demand forecasting"
+
+  # Job definition
+  jobs:
+    luxury_demand_pipeline:
+      name: "Luxury Retail Demand Forecasting (Dev)"
+      schedule:
+        quartz_cron_expression: "0 0 2 * * ?"   # Daily at 2 AM UTC
+        timezone_id: UTC
+      pause_status: "PAUSED"  # Start paused; run manually first
+      
+      # Task graph (DAG)
+      tasks:
+        - task_key: "run_pipeline"
+          spark_python_wheel_task:
+            package_name: "luxury_retail_demand"
+            python_wheel_target: "main"
+            extra_params:
+              - "--seed"
+              - "42"
+              - "--config"
+              - "/Workspace/<YOUR_WORKSPACE_USER>/luxury-retail-dev/config/db_config.yaml"
+          libraries:
+            - pypi:
+                package: prophet==1.1.5
+            - pypi:
+                package: delta-spark==2.4.0
+            - pypi:
+                package: mlflow==2.14.0
+            - pypi:
+                package: requests==2.31.0
+            - pypi:
+                package: scipy==1.11.0
+          cluster:
+            spark_version: "14.3.x-scala2.12"
+            serverless_compute: {}
+            node_type_id: "serverless-photon-gen5"
+      
+      # Job-level settings
+      job_clusters: []
+      tags:
+        environment: "dev"
+        project: "luxury-retail-demand"
+        managed_by: "databricks-cli-bundle"

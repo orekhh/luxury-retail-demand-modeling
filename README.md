@@ -164,6 +164,38 @@ luxury-retail-demand-modeling/
 - **Governance Layer**: Unity Catalog-style PII masking + audit lineage IDs
 - **Infrastructure as Code**: Terraform config for S3 buckets, Lambda functions, EventBridge rules
 
+## Assumptions & Limitations
+
+### Simulation Assumptions
+
+This pipeline is a **simulation/reference implementation** designed to demonstrate enterprise-scale demand forecasting patterns. The following assumptions apply:
+
+- **Mock Data Default**: All data sources (clickstream, POS, inventory, economic indicators) use synthetic random data by default. Real API keys (FRED, exchange rate) must be provided in `.env` for live macroeconomic data.
+- **Independent SKU Forecasting**: Prophet models are trained per-SKU assuming independent demand series. Cross-SKU dependencies (seasonal complements/substitutes) are handled separately via the `cannibalization.py` module.
+- **Local Spark Mode**: Development runs in `local[1]` Spark mode. Production requires Databricks cluster configuration with appropriate worker scaling.
+- **VIP Launch Calendar Drives Multipliers**: The `config/vip_calendar.json` file drives traffic volume multipliers (40x–60x) and engagement distributions but does not model media spend, conversion funnels, or carryover effects.
+- **Synthetic Econometric Adjustment**: When real FRED API data is unavailable, macroeconomic indicators use random walks constrained to ±25% adjustment — this is intentional for demonstration but should be replaced with real economic data for production forecasting.
+- **CLV RFM Scoring Uses Quantile Bins**: Customer lifetime value segments are computed via quantile-based RFM scoring, which may not reflect true customer value distribution in real data.
+- **30-Day Month Simplification**: Days of Supply calculation divides monthly forecasts by 30 — actual luxury retail may use calendar-aware daily decomposition.
+- **Product Family Taxonomy**: Cannibalization detection relies on the `product_taxonomy` section in `db_config.yaml`. SKUs without taxonomy mappings are excluded from substitution analysis.
+
+### Known Limitations
+
+- **Forecast Validation**: MAPE < 20% target has not been validated on real luxury retail transaction data. Accuracy depends on data quality and volume.
+- **No Auto-Tuning**: Cross-validation uses manually specified candidate priors (`[0.001, 0.01, 0.05, 0.1, 0.2, 0.5]`) rather than automated hyperparameter search.
+- **Inventory Constraints Not Modeled**: Replenishment schedule ignores minimum order quantities, supplier lead time variability, storage capacity, and budget constraints.
+- **Single Region Per SKU**: The simulation assigns one region per SKU index via modulo — real data would have multi-region availability per SKU.
+- **Top-100 Forecast Cap**: Supply recommendations are generated for the top 100 forecast rows (`forecast_df.head(100)`) to prevent OOM on large datasets in local mode. Production should use Spark-native operations.
+- **No Real PII Flow**: Session-level PII columns (session_id, user_email, ip_address) are defined for governance but do not flow through the current simulation pipeline.
+- **Terraform Un tested**: Infrastructure-as-code targets Azure Databricks with AWS S3 Lambda pattern but has not been deployed to a live cloud environment.
+- **Prophet Limitations**: Prophet does not natively support exogenous regressors (e.g., promo calendars, pricing changes) as first-class inputs — these are approximated via the econometric adjustment layer.
+
+### Security Notes
+
+- **Never commit `.env` files** — they may contain API tokens and Databricks credentials. The `.gitignore` file excludes `.env`, `.env.*`, and `*.local.yaml`.
+- **Databricks tokens** should be stored in Databricks Secret Scope (not in config files) for production use.
+- **FRED API keys** are free but rate-limited to 150 calls/minute. Consider caching responses in production.
+
 ## License
 
 MIT License — see [LICENSE](LICENSE) for details.

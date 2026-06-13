@@ -37,3 +37,77 @@ governance:
   pii_columns:
     - "session_id"
   audit_log_column: "data_lineage_id"
+
+# Databricks Configuration (Enhancement: Task 1)
+databricks:
+  workspace_url: ""
+  catalog: "luxury_retail"
+  schema: "demand_forecasting"
+  serverless_compute: true
+  min_workers: 1
+  max_workers: 64
+  delta_paths:
+    bronze: "dbfs:/luxury-retail/bronze/"
+    silver: "dbfs:/luxury-retail/silver/"
+    gold: "dbfs:/luxury-retail/gold/"
+
+# Unity Catalog Governance (Enhancement: Task 1)
+unity_catalog:
+  enabled: true
+  pii_columns:
+    - "session_id"
+    - "user_email"
+  audit_column: "data_lineage_id"
+
+# Economic Data Sources (Enhancement: Task 2)
+economic_data:
+  gdp_source: "fred"
+  gdp_series_id: "GDPC1"
+  fx_pair: "EURUSD"
+  confidence_source: "conference_board"
+  confidence_series_id: "SPRECCI"
+
+# API Credentials (use Databricks secrets or environment variables)
+api_credentials:
+  fred_api_key_env_var: "FRED_API_KEY"
+  exchange_rate_api_key_env_var: "EXCHANGE_RATE_API_KEY"
+
+# Inventory Configuration (Enhancement: Task 3)
+inventory:
+  stock_check_frequency: "daily"
+  safety_stock_method: "service_level"
+  target_service_level: 0.95
+  include_transit_stock: true
+  include_open_po: true
+
+# CLV Integration (Enhancement: Task 4)
+clv:
+  model: "rfm"
+  segment_weights:
+    platinum: 1.5
+    gold: 1.2
+    silver: 1.0
+    bronze: 0.8
+
+# Cross-Validation Settings (Enhancement: Task 7)
+cross_validation:
+  enabled: true
+  horizon_days: "90 days"
+  period_days: 14
+  initial_days: 365
+  candidate_priors: [0.001, 0.01, 0.05, 0.1, 0.2, 0.5]
+
+# MLflow Settings (Enhancement: Task 6)
+mlflow:
+  experiment_name: "luxury-retail-demand-forecasting"
+  tracking_uri: ""
+  registry_uri: ""
+
+# Product Family Taxonomy (Enhancement: Task 5)
+product_taxonomy:
+  handbags: ["BIRKIN", "KELLY", "CONSTANT", "EVE"]
+  small_leather_goods: ["PEONY"]
+  jewelry: ["NECKLACE", "BRACELET", "RING_LUX"]
+  watches: ["WATCH_PRESTIGE"]
+  fragrances: ["PARFUM_NO5", "MAKING_OF"]
+  accessories: ["SCARF_SILK", "GAMER"]

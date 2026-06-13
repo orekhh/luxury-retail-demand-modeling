@@ -39,3 +39,14 @@ Thumbs.db
 
 # Config overrides
 config/*.local.yaml
+
+# Secrets & credentials (NEVER commit these)
+.env
+.env.*
+!*.example
+
+# Databricks CLI config
+ ~/.databrickscfg
+
+# Deployment scripts output
+deploy-*.sh

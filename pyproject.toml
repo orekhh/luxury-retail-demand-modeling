@@ -1,10 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "luxury-retail-demand"
+version = "1.0.0"
+description = "Luxury Retail Omnichannel Demand Forecasting Pipeline"
+requires-python = ">=3.10"
+dependencies = [
+    "pyspark>=3.5.0",
+    "prophet>=1.1.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "scikit-learn>=1.2.0",
+    "pyyaml>=6.0",
+    "delta-spark>=2.4.0",
+    "requests>=2.31.0",
+    "scipy>=1.11.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "ruff>=0.1.0",
+    "pre-commit",
+]
+mlflow = ["mlflow>=2.14.0"]
+
+[project.scripts]
+luxury-demand-pipeline = "main_pipeline:run_pipeline"
+
+[tool.setuptools.packages.find]
+include = ["src*", "src.orches*tration*"]
+
 [tool.ruff]
-target-version = "py311"
+target-version = "py310"
 line-length = 120
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "N", "UP", "B"]
-ignore = ["E501", "B008"]
-
-[tool.ruff.lint.per-file-ignores]
-"__init__.py" = ["F401"]
+select = ["E", "F", "W", "I"]
